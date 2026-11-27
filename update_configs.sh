@@ -9,6 +9,10 @@ INFO() {
     printf '[INFO] %s\n' "$1"
 }
 
+WARN() {
+    printf '[WARN] %s\n' "$1" >&2
+}
+
 ERROR() {
     printf '[ERROR] %s\n' "$1" >&2
 }
@@ -18,8 +22,8 @@ copy_dir() {
     source="$2"
 
     if [ ! -d "$source" ]; then
-        ERROR "$name: directory not found ($source)"
-        return 1
+        WARN "$name: directory not found ($source), skipping"
+        return 0
     fi
 
     mkdir -p "$DEST/$name"
