@@ -1,69 +1,27 @@
 import Quickshell
-import "quickshell" as Desktop
+import qs.services
+import qs.bar
+import qs.controlcenter
+import qs.launcher
+import qs.osd
 
-Scope {
-    id: root
+ShellRoot {
+    Ipc {}
 
-    Desktop.Colors {
-      id: colors
+    Variants {
+        model: Quickshell.screens
+        Bar {}
     }
 
-    Desktop.Notifications {
-      id: notificationCenter
-      colors: colors
-      barInset: desktopBar.barVisible ? 20 : 0
+    Variants {
+        model: Quickshell.screens
+        ControlCenter {}
     }
 
-    Desktop.Launcher {
-      colors: colors
-      barInset: desktopBar.barVisible ? 20 : 0
-    } 
-
-    Desktop.WorkspaceOverview {
-      colors: colors
+    Variants {
+        model: Quickshell.screens
+        Launcher {}
     }
 
-    Desktop.DevTools {
-      colors: colors
-    }
-
-    Desktop.ClipboardHistory {
-      colors: colors
-    }
-
-    Desktop.CaptureMenu {
-      id: captureMenu
-      colors: colors
-    }
-
-    Desktop.SystemPanels {
-      id: systemPanels
-      colors: colors
-      barInset: desktopBar.barVisible ? 20 : 0
-    }
-
-    Desktop.SessionLock { colors: colors }
-
-    Desktop.Utilities { colors: colors }
-
-    
-    Desktop.ControlCenter {
-      id: controlCenter
-      colors: colors
-      notifications: notificationCenter
-      barInset: desktopBar.barVisible ? 20 : 0
-    }
-    Desktop.Bar {
-      id: desktopBar
-      colors: colors
-      panels: systemPanels
-      notifications: notificationCenter
-      capture: captureMenu
-      controlCenter: controlCenter
-    }
-    Desktop.ScreenHotspots {
-      colors: colors
-      controlCenter: controlCenter
-      barVisible: desktopBar.barVisible
-    }
+    Osd {}
 }

@@ -1,11 +1,12 @@
-
 exec dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP=sway
 xwayland enable
+exec quickshell
+
 ### Variables
 
 set $mod Mod1
 set $term kitty 
-set $menu rofi -show drun
+set $menu qs ipc call launcher toggle 
 
 set $ws1 1
 set $ws2 2
@@ -86,9 +87,7 @@ bindsym $mod+Shift+Right move right
 
 bindsym $mod+h splith
 bindsym $mod+v splitv
-
 bindsym $mod+f fullscreen toggle
-
 bindsym $mod+s layout stacking
 bindsym $mod+t layout tabbed
 bindsym $mod+e layout toggle split
@@ -175,22 +174,22 @@ bindsym $mod+Shift+e exec swaynag -t warning -m 'Do you really want to exit Sway
 
 ### Swaybar
 
-bar {
-    position bottom
-
-    status_command i3status -c ~/.config/sway/status
-
-    font pango:Iosevka Nerd Font 8
-
-    workspace_buttons yes
-    separator_symbol " • "
-
-    colors {
-        statusline #ffffff
-        background #323232
-        inactive_workspace #32323200 #32323200 #5c5c5c
-    }
-}
+# bar {
+#     position bottom
+#
+#     status_command i3status -c ~/.config/sway/status
+#
+#     font pango:Iosevka Nerd Font 8
+#
+#     workspace_buttons yes
+#     separator_symbol " • "
+#
+#     colors {
+#         statusline #ffffff
+#         background #323232
+#         inactive_workspace #32323200 #32323200 #5c5c5c
+#     }
+# }
 
 include /etc/sway/config.d/*
 
