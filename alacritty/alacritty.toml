@@ -22,7 +22,7 @@ history = 10000
 multiplier = 3
 
 [font]
-normal = { family = "Iosevka Nerd Font", style = "Regular" }
+normal = { family = "Iosevka Nerd Font"}
 size = 10.0
 
 [colors]
