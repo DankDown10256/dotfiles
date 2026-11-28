@@ -7,7 +7,7 @@ return {
         opts = {
             view = {
                 width = 30,
-                side = "left",
+                side = "right",
             },
             renderer = {
                 indent_markers = {

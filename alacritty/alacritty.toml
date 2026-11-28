@@ -9,10 +9,11 @@ SHELL = "zsh"
 
 [window]
 dimensions = { columns = 100, lines = 30 }
+padding = { x = 8, y = 8 }
 dynamic_padding = true
 decorations = "Full"
 # opacity = 0.9
-title = "alacritty terminal"
+title = "Terminal"
 class = { instance = "Alacritty", general = "Alacritty" }
 decorations_theme_variant = "Dark"
 

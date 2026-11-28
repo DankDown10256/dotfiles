@@ -56,7 +56,7 @@ floating_modifier $mod normal
 bindsym $mod+Return exec $term
 bindsym $mod+q kill
 bindsym $mod+space exec $menu
-
+bindcode Mod4+Shift+201 exec lm-studio 
 bindsym $mod+l exec swaylock -f -c 000000
 
 ### Focus
