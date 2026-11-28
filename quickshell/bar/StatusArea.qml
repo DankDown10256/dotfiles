@@ -25,6 +25,26 @@ Rectangle {
         anchors.centerIn: parent
         spacing: 12
 
+        Row {
+            visible: Memory.total > 0
+            anchors.verticalCenter: parent.verticalCenter
+            spacing: 4
+
+            Glyph {
+                anchors.verticalCenter: parent.verticalCenter
+                text: Icons.memory
+                color: Theme.textMuted
+                size: 15
+            }
+
+            Label {
+                anchors.verticalCenter: parent.verticalCenter
+                text: Memory.label
+                font.pixelSize: 12
+                color: Theme.textMuted
+            }
+        }
+
         Glyph {
             anchors.verticalCenter: parent.verticalCenter
             text: {

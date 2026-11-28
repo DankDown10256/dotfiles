@@ -15,6 +15,7 @@ Singleton {
     readonly property string mic: g(0xF036C)
     readonly property string micOff: g(0xF036D)
     readonly property string ethernet: g(0xF0200)
+    readonly property string memory: g(0xF035B)
     readonly property string wifiOff: g(0xF05AA)
     readonly property string lock: g(0xF033E)
     readonly property string suspend: g(0xF0594)
