@@ -7,7 +7,7 @@
 (add-to-list 'default-frame-alist
              '(font . "Iosevka Nerd-9"))
 (set-face-attribute 'default nil
-                    :family "IosevkaTerm Nerd Font Mono"
+                    :family "IosevkaTerm Nerd Font"
                     :height 110)
 
 (use-package gruber-darker-theme
