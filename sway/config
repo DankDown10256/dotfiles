@@ -5,7 +5,7 @@ xwayland enable
 ### Variables
 
 set $mod Mod1
-set $term kitty 
+set $term ghostty 
 set $menu rofi -show drun 
 
 set $ws1 1

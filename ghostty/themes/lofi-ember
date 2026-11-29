@@ -1,0 +1,30 @@
+# lofi-ember: warm, low saturation, a cassette left in the sun
+
+background = #1f1a17
+foreground = #e6d5bf
+
+cursor-color = #e8a86b
+cursor-text = #1f1a17
+
+selection-background = #3d3129
+selection-foreground = #f2e4cf
+
+# normal
+palette = 0=#2a231f
+palette = 1=#c9725f
+palette = 2=#9aa37a
+palette = 3=#dbab6a
+palette = 4=#7f98a3
+palette = 5=#b98a8f
+palette = 6=#8fa89a
+palette = 7=#d9c7ae
+
+# bright
+palette = 8=#6e5d50
+palette = 9=#dc8a74
+palette = 10=#afb78e
+palette = 11=#e8c08a
+palette = 12=#97adb6
+palette = 13=#cda0a4
+palette = 14=#a6bcae
+palette = 15=#f2e4cf
