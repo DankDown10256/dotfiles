@@ -29,6 +29,7 @@
 # # The config file consists of simple key-value pairs,
 # # separated by equals signs.
 font-family = Iosevka Nerd Font
+font-size = 10
 window-padding-x = 8
 command=zsh
 command = tmux new-session -A -s main
