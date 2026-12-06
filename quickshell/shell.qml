@@ -4,6 +4,7 @@ import qs.bar
 import qs.controlcenter
 import qs.launcher
 import qs.osd
+import qs.notifications
 
 ShellRoot {
     Ipc {}
@@ -24,4 +25,6 @@ ShellRoot {
     }
 
     Osd {}
+
+    Popups {}
 }

@@ -5,7 +5,7 @@ import qs.theme
 import qs.services
 import qs.components
 
-// Small pill above the bar for volume and brightness changes
+// Small pill above the bar for volume, brightness and do not disturb changes
 Scope {
     id: root
 
@@ -13,8 +13,13 @@ Scope {
     property bool shown: false
     property bool ready: false
 
+    readonly property bool isDnd: kind === "dnd"
     readonly property real value: kind === "volume" ? (Audio.muted ? 0 : Audio.volume) : Brightness.value
-    readonly property string icon: kind === "volume" ? Icons.volume(Audio.volume, Audio.muted) : Icons.brightness
+    readonly property string icon: {
+        if (isDnd)
+            return Notifications.dnd ? Icons.bellOff : Icons.bell;
+        return kind === "volume" ? Icons.volume(Audio.volume, Audio.muted) : Icons.brightness;
+    }
 
     function show(k) {
         // Skip startup noise, and the control center already shows sliders
@@ -51,6 +56,13 @@ Scope {
         target: Brightness
         function onOsdRequested() {
             root.show("brightness");
+        }
+    }
+
+    Connections {
+        target: Notifications
+        function onDndChanged() {
+            root.show("dnd");
         }
     }
 
@@ -103,8 +115,21 @@ Scope {
                     size: 17
                 }
 
+                Label {
+                    visible: root.isDnd
+                    anchors.left: osdIcon.right
+                    anchors.leftMargin: 12
+                    anchors.right: parent.right
+                    anchors.rightMargin: 14
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: Notifications.dnd ? "Do not disturb on" : "Do not disturb off"
+                    font.pixelSize: 12
+                    color: Theme.textMuted
+                }
+
                 Rectangle {
                     id: track
+                    visible: !root.isDnd
                     anchors.left: osdIcon.right
                     anchors.leftMargin: 12
                     anchors.right: percent.left
@@ -131,6 +156,7 @@ Scope {
 
                 Label {
                     id: percent
+                    visible: !root.isDnd
                     anchors.right: parent.right
                     anchors.rightMargin: 14
                     anchors.verticalCenter: parent.verticalCenter

@@ -1,5 +1,7 @@
 import QtQuick
+import Quickshell
 import Quickshell.I3
+import Quickshell.Hyprland
 import qs.theme
 import qs.components
 
@@ -8,10 +10,24 @@ Row {
 
     property string screenName
 
+    readonly property bool isHyprland: !!Quickshell.env("HYPRLAND_INSTANCE_SIGNATURE")
+
+    // Special workspaces (scratchpads) are hidden on Hyprland
+    readonly property var workspaces: isHyprland
+        ? Array.from(Hyprland.workspaces.values).filter(w => !w.name.startsWith("special:")).sort((a, b) => a.id - b.id)
+        : Array.from(I3.workspaces.values).sort((a, b) => a.num - b.num)
+
+    function activate(ws) {
+        if (isHyprland)
+            Hyprland.dispatch(ws.id > 0 ? `workspace ${ws.id}` : `workspace name:${ws.name}`);
+        else
+            I3.dispatch(`workspace "${ws.name}"`);
+    }
+
     spacing: 2
 
     Repeater {
-        model: Array.from(I3.workspaces.values).filter(w => !root.screenName || w.monitor?.name === root.screenName).sort((a, b) => a.num - b.num)
+        model: root.workspaces.filter(w => !root.screenName || w.monitor?.name === root.screenName)
 
         delegate: Rectangle {
             id: ws
@@ -56,7 +72,7 @@ Row {
                 anchors.fill: parent
                 hoverEnabled: true
                 cursorShape: Qt.PointingHandCursor
-                onClicked: I3.dispatch(`workspace "${ws.modelData.name}"`)
+                onClicked: root.activate(ws.modelData)
             }
         }
     }

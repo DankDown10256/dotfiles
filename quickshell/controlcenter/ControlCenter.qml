@@ -192,6 +192,77 @@ PanelWindow {
                 color: Theme.border
             }
 
+            // Notifications
+            ColumnLayout {
+                Layout.fillWidth: true
+                spacing: 8
+
+                RowLayout {
+                    Layout.fillWidth: true
+                    spacing: 4
+
+                    Label {
+                        Layout.fillWidth: true
+                        text: Notifications.count > 0 ? "Notifications (" + Notifications.count + ")" : "Notifications"
+                        font.weight: Font.Medium
+                    }
+
+                    IconButton {
+                        size: 24
+                        icon: Notifications.dnd ? Icons.bellOff : Icons.bell
+                        iconColor: Notifications.dnd ? Theme.accent : Theme.textMuted
+                        onClicked: Notifications.toggleDnd()
+                    }
+
+                    IconButton {
+                        visible: Notifications.count > 0
+                        size: 24
+                        icon: Icons.clearAll
+                        iconColor: Theme.textMuted
+                        onClicked: Notifications.clear()
+                    }
+                }
+
+                Label {
+                    visible: Notifications.count === 0
+                    Layout.fillWidth: true
+                    text: Notifications.dnd ? "Do not disturb is on" : "Nothing new"
+                    font.pixelSize: Theme.fontSmall
+                    color: Theme.textFaint
+                }
+
+                Flickable {
+                    visible: Notifications.count > 0
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: Math.min(list.implicitHeight, 240)
+                    contentHeight: list.implicitHeight
+                    clip: true
+                    boundsBehavior: Flickable.StopAtBounds
+
+                    Column {
+                        id: list
+                        width: parent.width
+                        spacing: 6
+
+                        Repeater {
+                            model: Notifications.history
+
+                            delegate: NotificationCard {
+                                required property var modelData
+                                width: list.width
+                                notif: modelData
+                            }
+                        }
+                    }
+                }
+            }
+
+            Rectangle {
+                Layout.fillWidth: true
+                implicitHeight: 1
+                color: Theme.border
+            }
+
             Calendar {
                 id: calendar
                 Layout.fillWidth: true

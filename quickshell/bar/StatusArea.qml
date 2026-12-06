@@ -25,6 +25,28 @@ Rectangle {
         anchors.centerIn: parent
         spacing: 12
 
+        // Only shows up when there is something to read, or DND is on
+        Row {
+            visible: Notifications.dnd || Notifications.count > 0
+            anchors.verticalCenter: parent.verticalCenter
+            spacing: 4
+
+            Glyph {
+                anchors.verticalCenter: parent.verticalCenter
+                text: Notifications.dnd ? Icons.bellOff : Icons.bell
+                color: Notifications.dnd ? Theme.textFaint : Theme.accent
+                size: 15
+            }
+
+            Label {
+                visible: !Notifications.dnd
+                anchors.verticalCenter: parent.verticalCenter
+                text: Notifications.count
+                font.pixelSize: 12
+                color: Theme.textMuted
+            }
+        }
+
         Row {
             visible: Memory.total > 0
             anchors.verticalCenter: parent.verticalCenter

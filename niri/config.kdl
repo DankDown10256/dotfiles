@@ -1,0 +1,302 @@
+// niri config, warm lofi
+// Palette matches ~/.config/quickshell/theme/Theme.qml
+//   bg      #15120f   surface  #1c1814   border  #2e2822 / #463c31
+//   text    #ece3d3   muted    #a39886   faint   #7a705f
+//   accent  #e2a85b   sage     #9bb592   danger  #cf7a5c
+// Docs: https://niri-wm.github.io/niri/Configuration:-Introduction
+
+input {
+    keyboard {
+        xkb {
+            layout "fr"
+        }
+        numlock
+        repeat-delay 300
+        repeat-rate 40
+    }
+
+    touchpad {
+        tap
+        natural-scroll
+        dwt
+    }
+
+    focus-follows-mouse max-scroll-amount="0%"
+}
+
+/-output "eDP-1" {
+    mode "1920x1080@120.030"
+    scale 2
+    transform "normal"
+    position x=1280 y=0
+}
+
+prefer-no-csd
+
+layout {
+    gaps 6
+    center-focused-column "never"
+    background-color "transparent"
+
+    preset-column-widths {
+        proportion 0.33333
+        proportion 0.5
+        proportion 0.66667
+    }
+    default-column-width { proportion 0.5; }
+
+    focus-ring {
+        off
+    }
+
+    border {
+        width 2
+        active-gradient from="#e2a85b" to="#cf7a5c" angle=135 relative-to="workspace-view"
+        inactive-color "#2e2822"
+        urgent-color "#cf7a5c"
+    }
+
+    shadow {
+        on
+        softness 24
+        spread 4
+        offset x=0 y=6
+        color "#0a080680"
+        inactive-color "#0a080650"
+    }
+
+    tab-indicator {
+        width 4
+        gap 4
+        length total-proportion=0.6
+        position "left"
+        gaps-between-tabs 2
+        corner-radius 2
+        active-color "#e2a85b"
+        inactive-color "#463c31"
+    }
+
+    insert-hint {
+        color "#e2a85b40"
+    }
+
+    struts {
+    }
+}
+
+overview {
+    zoom 0.5
+    backdrop-color "#15120f"
+}
+
+// Wallpaper: awww-daemon restores the last image on its own.
+// Change it with: awww img ~/walls/road_way_forest.jpg --transition-type grow
+spawn-at-startup "awww-daemon"
+spawn-at-startup "quickshell"
+
+hotkey-overlay {
+    skip-at-startup
+}
+
+screenshot-path "~/Pictures/Captures d'écran/%Y-%m-%d_%H-%M-%S.png"
+
+cursor {
+    hide-when-typing
+}
+
+animations {
+    // Slightly slower and softer than default, fits the lofi mood
+    slowdown 1.15
+
+    window-open {
+        duration-ms 220
+        curve "ease-out-expo"
+    }
+    window-close {
+        duration-ms 160
+        curve "ease-out-quad"
+    }
+}
+
+// Rounded corners everywhere
+window-rule {
+    geometry-corner-radius 10
+    clip-to-geometry true
+}
+
+window-rule {
+    match is-active=false
+    opacity 0.94
+}
+
+window-rule {
+    match app-id=r#"firefox$"# title="^Picture-in-Picture$"
+    open-floating true
+}
+
+window-rule {
+    match app-id=r#"^org\.keepassxc\.KeePassXC$"#
+    match app-id=r#"^org\.gnome\.World\.Secrets$"#
+    block-out-from "screen-capture"
+}
+
+// Keep the wallpaper visible behind the overview
+layer-rule {
+    match namespace="^awww-daemon"
+    place-within-backdrop true
+}
+
+binds {
+    Mod+Shift+Slash { show-hotkey-overlay; }
+
+    Mod+Return hotkey-overlay-title="Terminal: kitty" { spawn "kitty"; }
+    Mod+T hotkey-overlay-title="Terminal: kitty" { spawn "kitty"; }
+    Mod+Space hotkey-overlay-title="Launcher" { spawn-sh "qs ipc call launcher toggle"; }
+    Mod+D hotkey-overlay-title="Launcher" { spawn-sh "qs ipc call launcher toggle"; }
+    Mod+N hotkey-overlay-title="Control center" { spawn-sh "qs ipc call controlcenter toggle"; }
+    Mod+Shift+N hotkey-overlay-title="Do not disturb" { spawn-sh "qs ipc call notifications dnd"; }
+    Super+Alt+L hotkey-overlay-title="Lock the screen" { spawn "hyprlock"; }
+
+    // Volume and brightness go through quickshell so the OSD shows up
+    XF86AudioRaiseVolume  allow-when-locked=true { spawn-sh "qs ipc call volume up"; }
+    XF86AudioLowerVolume  allow-when-locked=true { spawn-sh "qs ipc call volume down"; }
+    XF86AudioMute         allow-when-locked=true { spawn-sh "qs ipc call volume mute"; }
+    XF86AudioMicMute      allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
+    XF86AudioPlay         allow-when-locked=true { spawn-sh "playerctl play-pause"; }
+    XF86AudioStop         allow-when-locked=true { spawn-sh "playerctl stop"; }
+    XF86AudioPrev         allow-when-locked=true { spawn-sh "playerctl previous"; }
+    XF86AudioNext         allow-when-locked=true { spawn-sh "playerctl next"; }
+    XF86MonBrightnessUp   allow-when-locked=true { spawn-sh "qs ipc call brightness up"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn-sh "qs ipc call brightness down"; }
+
+    Mod+A repeat=false { toggle-overview; }
+    Mod+Q repeat=false { close-window; }
+
+    Mod+Left  { focus-column-left; }
+    Mod+Down  { focus-window-down; }
+    Mod+Up    { focus-window-up; }
+    Mod+Right { focus-column-right; }
+    Mod+H     { focus-column-left; }
+    Mod+J     { focus-window-down; }
+    Mod+K     { focus-window-up; }
+    Mod+L     { focus-column-right; }
+
+    Mod+Shift+Left  { move-column-left; }
+    Mod+Shift+Down  { move-window-down; }
+    Mod+Shift+Up    { move-window-up; }
+    Mod+Shift+Right { move-column-right; }
+    Mod+Shift+H     { move-column-left; }
+    Mod+Shift+J     { move-window-down; }
+    Mod+Shift+K     { move-window-up; }
+    Mod+Shift+L     { move-column-right; }
+
+    Mod+Home { focus-column-first; }
+    Mod+End  { focus-column-last; }
+    Mod+Ctrl+Home { move-column-to-first; }
+    Mod+Ctrl+End  { move-column-to-last; }
+
+    Mod+Ctrl+Left  { focus-monitor-left; }
+    Mod+Ctrl+Down  { focus-monitor-down; }
+    Mod+Ctrl+Up    { focus-monitor-up; }
+    Mod+Ctrl+Right { focus-monitor-right; }
+    Mod+Ctrl+H     { focus-monitor-left; }
+    Mod+Ctrl+J     { focus-monitor-down; }
+    Mod+Ctrl+K     { focus-monitor-up; }
+    Mod+Ctrl+L     { focus-monitor-right; }
+
+    Mod+Shift+Ctrl+Left  { move-column-to-monitor-left; }
+    Mod+Shift+Ctrl+Down  { move-column-to-monitor-down; }
+    Mod+Shift+Ctrl+Up    { move-column-to-monitor-up; }
+    Mod+Shift+Ctrl+Right { move-column-to-monitor-right; }
+    Mod+Shift+Ctrl+H     { move-column-to-monitor-left; }
+    Mod+Shift+Ctrl+J     { move-column-to-monitor-down; }
+    Mod+Shift+Ctrl+K     { move-column-to-monitor-up; }
+    Mod+Shift+Ctrl+L     { move-column-to-monitor-right; }
+
+    Mod+Page_Down      { focus-workspace-down; }
+    Mod+Page_Up        { focus-workspace-up; }
+    Mod+U              { focus-workspace-down; }
+    Mod+I              { focus-workspace-up; }
+    Mod+Ctrl+Page_Down { move-column-to-workspace-down; }
+    Mod+Ctrl+Page_Up   { move-column-to-workspace-up; }
+    Mod+Ctrl+U         { move-column-to-workspace-down; }
+    Mod+Ctrl+I         { move-column-to-workspace-up; }
+
+    Mod+Shift+Page_Down { move-workspace-down; }
+    Mod+Shift+Page_Up   { move-workspace-up; }
+    Mod+Shift+U         { move-workspace-down; }
+    Mod+Shift+I         { move-workspace-up; }
+
+    Mod+WheelScrollDown      cooldown-ms=150 { focus-workspace-down; }
+    Mod+WheelScrollUp        cooldown-ms=150 { focus-workspace-up; }
+    Mod+Ctrl+WheelScrollDown cooldown-ms=150 { move-column-to-workspace-down; }
+    Mod+Ctrl+WheelScrollUp   cooldown-ms=150 { move-column-to-workspace-up; }
+
+    Mod+WheelScrollRight      { focus-column-right; }
+    Mod+WheelScrollLeft       { focus-column-left; }
+    Mod+Ctrl+WheelScrollRight { move-column-right; }
+    Mod+Ctrl+WheelScrollLeft  { move-column-left; }
+
+    Mod+Shift+WheelScrollDown      { focus-column-right; }
+    Mod+Shift+WheelScrollUp        { focus-column-left; }
+    Mod+Ctrl+Shift+WheelScrollDown { move-column-right; }
+    Mod+Ctrl+Shift+WheelScrollUp   { move-column-left; }
+
+    // AZERTY: number row keys without Shift
+    Mod+ampersand  { focus-workspace 1; }
+    Mod+eacute     { focus-workspace 2; }
+    Mod+quotedbl   { focus-workspace 3; }
+    Mod+apostrophe { focus-workspace 4; }
+    Mod+parenleft  { focus-workspace 5; }
+    Mod+minus      { focus-workspace 6; }
+    Mod+egrave     { focus-workspace 7; }
+    Mod+underscore { focus-workspace 8; }
+    Mod+ccedilla   { focus-workspace 9; }
+    Mod+Ctrl+ampersand  { move-column-to-workspace 1; }
+    Mod+Ctrl+eacute     { move-column-to-workspace 2; }
+    Mod+Ctrl+quotedbl   { move-column-to-workspace 3; }
+    Mod+Ctrl+apostrophe { move-column-to-workspace 4; }
+    Mod+Ctrl+parenleft  { move-column-to-workspace 5; }
+    Mod+Ctrl+minus      { move-column-to-workspace 6; }
+    Mod+Ctrl+egrave     { move-column-to-workspace 7; }
+    Mod+Ctrl+underscore { move-column-to-workspace 8; }
+    Mod+Ctrl+ccedilla   { move-column-to-workspace 9; }
+
+    Mod+Tab { focus-workspace-previous; }
+
+    Mod+BracketLeft  { consume-or-expel-window-left; }
+    Mod+BracketRight { consume-or-expel-window-right; }
+    Mod+Comma  { consume-window-into-column; }
+    Mod+Semicolon { expel-window-from-column; }
+
+    Mod+R { switch-preset-column-width; }
+    Mod+Shift+R { switch-preset-column-width-back; }
+    Mod+Ctrl+Shift+R { switch-preset-window-height; }
+    Mod+Ctrl+R { reset-window-height; }
+    Mod+F { maximize-column; }
+    Mod+Shift+F { fullscreen-window; }
+    Mod+M { maximize-window-to-edges; }
+    Mod+Ctrl+F { expand-column-to-available-width; }
+    Mod+C { center-column; }
+    Mod+Ctrl+C { center-visible-columns; }
+
+    Mod+Shift+Minus { set-column-width "-10%"; }
+    Mod+Equal       { set-column-width "+10%"; }
+    Mod+Ctrl+Shift+Minus { set-window-height "-10%"; }
+    Mod+Shift+Equal      { set-window-height "+10%"; }
+
+    Mod+V       { toggle-window-floating; }
+    Mod+Shift+V { switch-focus-between-floating-and-tiling; }
+    Mod+W { toggle-column-tabbed-display; }
+
+    Print { screenshot; }
+    Ctrl+Print { screenshot-screen; }
+    Alt+Print { screenshot-window; }
+    Mod+Shift+S { screenshot; }
+
+    Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+
+    Mod+Shift+E { quit; }
+    Ctrl+Alt+Delete { quit; }
+    Mod+Shift+P { power-off-monitors; }
+}

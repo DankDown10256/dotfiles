@@ -21,6 +21,21 @@ Scope {
     }
 
     IpcHandler {
+        target: "notifications"
+
+        // History lives in the control center
+        function toggle(): void {
+            Panels.toggleControlCenter("");
+        }
+        function dnd(): void {
+            Notifications.toggleDnd();
+        }
+        function clear(): void {
+            Notifications.clear();
+        }
+    }
+
+    IpcHandler {
         target: "volume"
 
         function up(): void {

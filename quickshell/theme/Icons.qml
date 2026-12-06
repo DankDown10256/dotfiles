@@ -23,6 +23,10 @@ Singleton {
     readonly property string power: g(0xF0425)
     readonly property string chevronLeft: g(0xF0141)
     readonly property string chevronRight: g(0xF0142)
+    readonly property string bell: g(0xF009A)
+    readonly property string bellOff: g(0xF009B)
+    readonly property string close: g(0xF0156)
+    readonly property string clearAll: g(0xF045A)
 
     function volume(v, muted) {
         if (muted || v <= 0)

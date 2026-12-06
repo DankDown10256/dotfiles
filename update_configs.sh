@@ -75,6 +75,7 @@ copy_dir "alacritty"  "$CONFIG_HOME/alacritty"
 copy_dir "emacs"      "$HOME/.emacs.d"
 copy_dir "sway"      "$CONFIG_HOME/sway"
 copy_dir "ghostty"      "$CONFIG_HOME/ghostty"
+copy_dir "niri"      "$CONFIG_HOME/niri"
 
 copy_file "tmux"      "$HOME/.tmux.conf"
 copy_file "xinitrc"   "$HOME/.xinitrc"
