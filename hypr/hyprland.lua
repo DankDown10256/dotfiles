@@ -11,9 +11,9 @@ local mainMod = "SUPER"
 
 
 local terminal = "kitty"
-local fileManager = "nautilus"
+local fileManager = "dolphin"
 local menu = "qs ipc call launcher toggle"
-local browser = "firefox"
+local browser = "chromium"
 
 hl.monitor({
     output = "eDP-1",
@@ -33,23 +33,58 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("awww-daemon")
 end)
 
+local cream = "rgb(e8d5b5)"
+local terracotta = "rgb(c98b6b)"
+local espresso = "rgb(2a2320)"
+local latte = "rgb(a89584)"
+local warm_border = { colors = { cream, terracotta }, angle = 45 }
+
 hl.config({
+    group = {
+        auto_group = true,
+        insert_after_current = true,
+        col = {
+            border_active = warm_border,
+            border_inactive = espresso,
+            border_locked_active = terracotta,
+            border_locked_inactive = espresso,
+        },
+        groupbar = {
+            enabled = true,
+            render_titles = true,
+            height = 14,
+            font_size = 9,
+            -- Solid filled tabs instead of a thin line over a transparent bar
+            gradients = true,
+            gradient_rounding = 0,
+            indicator_height = 0,
+            -- gaps_in = 2,
+            -- gaps_out = 2,
+            col = {
+                active = cream,
+                inactive = espresso,
+                locked_active = terracotta,
+                locked_inactive = espresso,
+            },
+            text_color = espresso,
+            text_color_inactive = latte,
+            text_color_locked_active = espresso,
+            text_color_locked_inactive = latte,
+        },
+    },
     general = {
-        gaps_in = 8,
-        gaps_out = 8,
+        gaps_in = 0,
+        gaps_out = 0,
         border_size = 2,
         col = {
-            active_border = {
-                colors = { "rgb(91cef5)", "rgb(cbc1e9)" },
-                angle = 45,
-            },
-            inactive_border = "rgb(0f1417)",
+            active_border = warm_border,
+            inactive_border = espresso,
         },
     },
     decoration = {
         rounding = 0,
-        active_opacity = 0.90,
-        inactive_opacity = 0.85,
+        -- active_opacity = 0.90,
+        -- inactive_opacity = 0.85,
         dim_inactive = false,
         shadow = { enabled = false },
         blur = {
@@ -65,6 +100,10 @@ hl.config({
             popups = true,
             special = true,
         },
+    },
+    binds = {
+        -- SUPER+left/right walks through tabs before leaving the group, like i3
+        movefocus_cycles_groupfirst = true,
     },
     animations = { enabled = true },
     misc = {
@@ -88,18 +127,47 @@ hl.animation({ leaf = "windows", enabled = true, speed = 4, bezier = "easeOutQui
 hl.animation({ leaf = "windowsIn", enabled = true, speed = 4, bezier = "easeOutQuint", style = "popin" })
 hl.animation({ leaf = "windowsOut", enabled = true, speed = 4, bezier = "easeInOutCubic", style = "popin 80%" })
 hl.animation({ leaf = "windowsMove", enabled = true, speed = 4, bezier = "easeOutQuint" })
-hl.animation({ leaf = "fade", enabled = true, speed = 4, bezier = "easeOutQuint" })
-hl.animation({ leaf = "fadeIn", enabled = true, speed = 4, bezier = "easeOutQuint" })
-hl.animation({ leaf = "fadeOut", enabled = true, speed = 4, bezier = "easeInOutCubic" })
+hl.animation({ leaf = "fade", enabled = false })
 hl.animation({ leaf = "workspaces", enabled = true, speed = 5, bezier = "easeOutQuint", style = "slide" })
 hl.animation({ leaf = "specialWorkspace", enabled = true, speed = 5, bezier = "easeOutQuint", style = "slidevert" })
+-- Tabbed mode, i3/sway style: SUPER+T puts every tiled window of the
+-- workspace into one tab group, pressing it again splits them back.
+local function toggle_tabbed()
+    local active = hl.get_active_window()
+    if not active or active.floating then return end
 
+    -- Already tabbed: dissolve the group back to a normal split layout
+    if active.group then
+        hl.dispatch(hl.dsp.group.toggle())
+        return
+    end
+
+    hl.dispatch(hl.dsp.group.toggle())
+    local group = hl.get_active_window().group
+    if not group then return end
+
+    local windows = hl.get_windows({ workspace = active.workspace, floating = false, mapped = true })
+    for _, w in ipairs(windows) do
+        if w.address ~= active.address and not w.group and not w.hidden then
+            group:add(w)
+        end
+    end
+end
+
+hl.bind(mainMod .. " + T", toggle_tabbed)
+hl.bind(mainMod .. " + ALT + right", hl.dsp.group.next())
+hl.bind(mainMod .. " + ALT + left", hl.dsp.group.prev())
+hl.bind(mainMod .. " + SHIFT + G", hl.dsp.window.move({ out_of_group = true }))
+hl.bind(mainMod .. " + CTRL + h", hl.dsp.window.move({ into_group = "left" }))
+hl.bind(mainMod .. " + CTRL + l", hl.dsp.window.move({ into_group = "right" }))
+hl.bind(mainMod .. " + CTRL + k", hl.dsp.window.move({ into_group = "up" }))
+hl.bind(mainMod .. " + CTRL + j", hl.dsp.window.move({ into_group = "down" }))
 hl.bind(mainMod .. " + return", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mainMod .. " + T", hl.dsp.exec_cmd("noctalia msg panel-toggle wallpaper"))
+hl.bind(mainMod .. " + SHIFT + T", hl.dsp.exec_cmd("noctalia msg panel-toggle wallpaper"))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen())
 hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
 hl.bind(mainMod .. " + space", hl.dsp.exec_cmd(menu))
