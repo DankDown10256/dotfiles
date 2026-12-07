@@ -86,6 +86,7 @@ alias l='ls -al --color=auto'
 alias ls='ls -a --color=auto'
 alias e='nvim'
 alias tm='tmux'
+alias ff="fastfetch -c examples/10.jsonc"
 
 git_prompt_info() {
   local branch dirty
@@ -122,4 +123,9 @@ fi
 if [[ -r /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]]; then
   source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 fi
+
+
+# Added by LM Studio CLI (lms)
+export PATH="$PATH:/home/lucas/.lmstudio/bin"
+# End of LM Studio CLI section
 
